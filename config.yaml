@@ -1,0 +1,4 @@
+target:
+  host: "example.com"
+  port: 443
+  scheme: "https"

@@ -1,0 +1,19 @@
+httpx[http2]>=0.27.0
+h2>=4.1.0
+aiohttp>=3.9.0
+pyyaml>=6.0
+
+rapid_reset:
+  connections: 50
+  streams_per_conn: 100
+  duration: 60
+  reset_immediately: true
+
+slowloris:
+  sockets: 500
+  header_interval: 5
+  duration: 120
+
+orchestrator:
+  cycle_seconds: 30
+  vectors: ["rapid_reset", "slowloris"]
