@@ -2,3 +2,19 @@ target:
   host: "example.com"
   port: 443
   scheme: "https"
+
+rapid_reset:
+  connections: 10          # mỗi process, tổng 40
+  streams_per_conn: 100
+  duration: 60
+  reset_immediately: true
+  insecure: true           # bỏ verify TLS để giảm CPU
+
+slowloris:
+  sockets: 120             # mỗi process, tổng ~480
+  header_interval: 5
+  duration: 120
+
+orchestrator:
+  cycle_seconds: 30
+  vectors: ["rapid_reset", "slowloris"]

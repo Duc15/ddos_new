@@ -1,3 +1,11 @@
+
+# Giảm overhead timer, phù hợp asyncio
+sysctl -w net.ipv4.tcp_slow_start_after_idle=0
+sysctl -w net.ipv4.tcp_notsent_lowat=16384
+
+# Tăng backlog cho 4 process
+sysctl -w net.core.netdev_budget=600
+sysctl -w net.core.netdev_budget_usecs=8000
 #!/usr/bin/env bash
 # Tinh chỉnh kernel cho tải mạng cao ở mức 1Gbps
 set -euo pipefail
